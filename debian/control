@@ -1,0 +1,39 @@
+Source: iphone-mount
+Section: utils
+Priority: optional
+Maintainer: iphone-mount contributors <iphone-mount@localhost>
+Build-Depends:
+ debhelper-compat (= 13),
+ dh-python,
+ python3-all,
+ python3-setuptools,
+Standards-Version: 4.6.0
+Homepage: https://github.com/you/iphone-mount
+Rules-Requires-Root: no
+
+Package: iphone-mount
+Architecture: all
+Depends:
+ ${python3:Depends},
+ ${misc:Depends},
+ python3-gi,
+ python3-gi-cairo,
+ gir1.2-gtk-3.0,
+ gir1.2-ayatanaappindicator3-0.1,
+ libayatana-appindicator3-1,
+ python3-pyudev,
+ usbmuxd,
+ libimobiledevice-utils,
+ ifuse,
+ fuse3,
+Description: GUI tray application to mount and unmount an iPhone
+ iphone-mount provides a system-tray indicator for XFCE and GNOME
+ desktops that automatically detects an iPhone via USB and lets the
+ user mount and unmount it with a single click using ifuse.
+ .
+ Features:
+  - AppIndicator3 tray icon (with Gtk.StatusIcon fallback)
+  - Automatic iPhone detection via udev
+  - Pairing / trust flow with retry
+  - Settings dialog (mount point, auto-mount, notifications)
+  - XDG autostart support

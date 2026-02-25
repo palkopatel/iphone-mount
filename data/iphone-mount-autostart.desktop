@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=iPhone Mount
+Comment=Mount and unmount your iPhone from the system tray
+Exec=iphone-mount
+Icon=iphone-mount
+Terminal=false
+X-GNOME-Autostart-enabled=true
+X-GNOME-Autostart-Delay=5
+Hidden=false

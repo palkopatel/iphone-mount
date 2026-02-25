@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <!-- Phone body -->
+  <rect x="13" y="2" width="22" height="38" rx="4" ry="4"
+        fill="#4a90d9" stroke="#2c6faf" stroke-width="1.5"/>
+  <!-- Screen -->
+  <rect x="16" y="7" width="16" height="22" rx="1.5" ry="1.5"
+        fill="#d6eaff" stroke="#2c6faf" stroke-width="0.8"/>
+  <!-- Home button -->
+  <circle cx="24" cy="34.5" r="2.2"
+          fill="#2c6faf"/>
+  <!-- Speaker slot -->
+  <rect x="21" y="4.5" width="6" height="1.2" rx="0.6"
+        fill="#2c6faf"/>
+  <!-- Mount arrow: down-pointing arrow below phone -->
+  <g transform="translate(24,44)">
+    <line x1="0" y1="-6" x2="0" y2="0" stroke="#27ae60" stroke-width="2.5" stroke-linecap="round"/>
+    <polyline points="-4,-3 0,2 4,-3" fill="none" stroke="#27ae60" stroke-width="2.5"
+              stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+</svg>

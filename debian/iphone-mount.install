@@ -1,0 +1,4 @@
+data/icons/iphone-mount.svg usr/share/icons/hicolor/scalable/apps
+data/icons/iphone-mount-mounted.svg usr/share/icons/hicolor/scalable/apps
+data/icons/iphone-mount-inactive.svg usr/share/icons/hicolor/scalable/apps
+data/iphone-mount.desktop usr/share/applications

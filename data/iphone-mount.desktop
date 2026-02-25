@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=iPhone Mount
+GenericName=iPhone Mount Manager
+Comment=Mount and unmount your iPhone from the system tray
+Exec=/usr/bin/iphone-mount
+Icon=/usr/share/icons/hicolor/scalable/apps/iphone-mount.svg
+Categories=Utility;FileManager;
+Keywords=iPhone;iOS;mount;ifuse;Apple;
+Terminal=false
+StartupNotify=false
+X-GNOME-Autostart-Delay=3

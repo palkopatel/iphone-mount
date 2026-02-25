@@ -1,0 +1,17 @@
+.venv/
+*.egg-info/
+__pycache__/
+*.pyc
+*.pyo
+dist/
+build/
+.eggs/
+.pybuild/
+
+# debian build artefacts
+debian/.debhelper/
+debian/debhelper-build-stamp
+debian/files
+debian/*.debhelper
+debian/*.substvars
+debian/iphone-mount/

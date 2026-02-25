@@ -1,0 +1,125 @@
+iPhone Mount — Installation Guide
+====================================
+
+REQUIREMENTS
+------------
+- Linux with XFCE or GNOME desktop
+- Python 3.9 or newer
+- USB access to your iPhone
+
+STEP 1 — System packages (Debian / Ubuntu)
+-------------------------------------------
+  sudo apt install \
+      usbmuxd \
+      libimobiledevice-utils \
+      ifuse \
+      fuse3 \
+      python3-gi \
+      python3-gi-cairo \
+      gir1.2-gtk-3.0 \
+      gir1.2-ayatanaappindicator3-0.1 \
+      libayatana-appindicator3-1 \
+      python3-pyudev
+
+  On Arch Linux:
+  sudo pacman -S usbmuxd libimobiledevice ifuse fuse3 \
+                 python-gobject libayatana-appindicator python-pyudev
+
+STEP 2 — fuse group (Debian / Ubuntu only, one-time)
+-----------------------------------------------------
+  sudo adduser $USER fuse
+
+  Then log out and back in (or run: newgrp fuse).
+  Without this, ifuse will be denied when mounting.
+
+STEP 3 — Create virtualenv and install
+---------------------------------------
+  cd /path/to/iphone-mount
+
+  python3 -m venv --system-site-packages .venv
+  .venv/bin/pip install --upgrade pip setuptools wheel
+  .venv/bin/pip install -e .
+
+  NOTE: --system-site-packages is required so the venv can see the
+  system-installed python3-gi / GTK / AppIndicator3 libraries, which
+  cannot be installed via pip.
+
+STEP 4 — Desktop integration (optional but recommended)
+--------------------------------------------------------
+  # Install app icon and .desktop entry in ~/.local/share:
+  .venv/bin/python install.py
+
+  # Also launch automatically at login:
+  .venv/bin/python install.py --autostart
+
+  # To undo:
+  .venv/bin/python install.py --uninstall
+
+STEP 5 — GNOME: enable system tray (GNOME only)
+-------------------------------------------------
+  Stock GNOME (3.26+) has no system tray by default.
+  Install the AppIndicator extension:
+
+  Option A — from GNOME Extensions website:
+    https://extensions.gnome.org/extension/615/appindicator-support/
+
+  Option B — via apt:
+    sudo apt install gnome-shell-extension-appindicator
+    # then enable it:
+    gnome-extensions enable appindicatorsupport@rgcjonas.gmail.com
+
+  XFCE users: no extra steps needed.
+
+RUNNING
+-------
+  .venv/bin/iphone-mount           # normal
+  .venv/bin/iphone-mount -v        # verbose (INFO)
+  .venv/bin/iphone-mount -vv       # debug
+  .venv/bin/iphone-mount --help
+  .venv/bin/iphone-mount --version
+
+  Or activate the venv first:
+    source .venv/bin/activate.fish   # fish shell
+    source .venv/bin/activate        # bash/zsh
+    iphone-mount -v
+
+FIRST USE
+---------
+  1. Plug in your iPhone via USB.
+  2. The tray icon appears automatically.
+  3. If the iPhone shows "Trust This Computer?" — tap Trust,
+     then right-click the tray icon -> "Trust / Pair Device".
+  4. Right-click -> "Mount"
+  5. Files are available at ~/iPhone
+  6. Right-click -> "Unmount" before unplugging.
+
+CONFIGURATION
+-------------
+  Right-click the tray icon -> Settings to change:
+    - Mount point     (default: ~/iPhone)
+    - Auto-mount      (mount automatically after pairing)
+    - Notifications   (desktop notifications on mount/unmount)
+
+  Config file: ~/.config/iphone-mount/config.ini
+
+TROUBLESHOOTING
+---------------
+  "No module named 'gi'":
+    The venv was created without --system-site-packages.
+    Re-create it: rm -rf .venv && follow Step 3 above.
+
+  "Permission denied" / ifuse fails:
+    You are not in the fuse group. Run Step 2 again and re-login.
+
+  "No device found with udid ...":
+    Unplug and replug the iPhone, then trust again.
+    Make sure usbmuxd is running: systemctl status usbmuxd
+
+  Tray icon not visible on GNOME:
+    Install the AppIndicator extension (Step 5).
+
+  iPhone not detected:
+    Check: idevice_id -l
+    Check: systemctl status usbmuxd
+    Try:   sudo systemctl restart usbmuxd
+
